@@ -1,0 +1,82 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const path = require('path')
+
+const app = express();
+app.use(express.json());
+app.use(express.static(path.join(__dirname, '../public')));
+
+require('dotenv').config(path.join(__dirname, '../.env'));
+const MongoURI = process.env.MONGODB_URI;
+
+mongoose.connect(MongoURI)
+.then(() => {
+    console.log('Connected to MongoDB')
+})
+.catch((err) => {
+    console.error('Error connecting to MongoDB:', err);
+});
+
+const UserSchema = new mongoose.Schema({
+    username: String,
+    password: String,
+})
+
+const User = mongoose.model('User', UserSchema);
+app.get('/api/users', async (req, res)=>{
+    res.json({message:"API is working"});
+})
+
+app.post('/api/register', async (req, res)=>{
+    try {
+        const {username, password, verPassword} = req.body
+
+        if (!username || !password || !verPassword ) {
+            return res.json({ success: false, message: "Vui lòng nhập đủ tài khoản và mật khẩu!" });
+        }
+        
+        if (verPassword !== password) {
+            return res.json({ success: false, message: "Vui lòng nhập khớp mật khẩu!" });
+        }
+
+        const existingUser = await User.findOne({ username: username });
+        if (existingUser) {
+            return res.json({ success: false, message: "Tên tài khoản này đã có người dùng!" });
+        }
+
+        await User.create({username, password});
+        res.json({
+            message: "User created successfully",
+            success: true,
+        })
+    } catch(err) {
+        res.json({message: "Error", error: err})
+    }
+})
+
+app.post('/api/login', async (req, res)=>{
+    try {
+        const {username, password} = req.body
+
+        const user = await User.findOne({ username: username, password: password});
+
+        if (!user) {
+            return res.json({ success: false, message: "Sai tên đăng nhập hoặc mật khẩu"})
+        }
+
+        res.json({
+            success: true,
+            message: "Đăng nhập thành công",
+            username: user.username
+        });
+    } catch (error) {
+        res.json({ success: false, message: "Lỗi server khi đăng nhập"})
+    }
+})
+
+if (!process.env.VERCEL){
+    app.listen(3000,() => {
+        console.log("Server is running by link: http://localhost:3000/index.html");
+    })
+}
+module.exports = app;

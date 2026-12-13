@@ -1,0 +1,5 @@
+/* khu login */
+.loginArea {
+    display: flex;
+    flex-direction: column;
+}
