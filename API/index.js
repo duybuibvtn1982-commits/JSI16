@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
 
-require('dotenv').config(path.join(__dirname, '../.env'));
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const MongoURI = process.env.MONGODB_URI;
 
 mongoose.connect(MongoURI)
