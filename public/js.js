@@ -21,7 +21,7 @@ function Register(){
         if (data.success){
             mess.style.color = "green";
             mess.innerHTML = "Đăng ký thành công!";
-            localStorage.setItem(namee);
+            localStorage.setItem("username", namee);
             window.location.href = 'Main.html';
         }else{
             mess.style.color = "red";
@@ -50,7 +50,7 @@ function Login(){
         if (data.success){
             mess.style.color = "green";
             mess.innerHTML = "Đăng nhập thành công!";
-            localStorage.setItem(namee);
+            localStorage.setItem("username", namee);
             window.location.href = 'Main.html';
         }else{
             mess.style.color = "red";
