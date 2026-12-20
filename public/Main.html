@@ -16,40 +16,47 @@
     
 </body>
 <script>
-    async function checkLogin() {
-        try {
-            let usernamee = localStorage.getItem("username");
-            let passwordd = localStorage.getItem("password")
+        async function checkLogin() {
+            try {
+                let usernamee = localStorage.getItem("username");
+                let passwordd = localStorage.getItem("password");
 
-            if (!usernamee || !passwordd) {
-                window.location.href = 'index.html';
-                return;
+                console.log("Username:", usernamee);
+                console.log("Password:", passwordd);
+
+                if (!usernamee || !passwordd) {
+                    console.log("Không tìm thấy username hoặc password!");
+                    return;
+                }
+
+                let response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: usernamee,
+                        password: passwordd
+                    })
+                });
+
+                console.log("HTTP Status:", response.status);
+
+                let data = await response.json();
+
+                console.log("API Response:", data);
+
+                if (data.success) {
+                    console.log("Đăng nhập thành công!");
+                } else {
+                    console.log("API xác nhận đăng nhập thất bại!");
+                }
+
+            } catch (error) {
+                console.error("Có lỗi xảy ra:", error);
             }
-
-            let response = await fetch('/api/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    username: usernamee,
-                    password: passowrdd
-                })
-            });
-
-            let data = await response.json();
-
-            if (data.success) {
-                console.log("Bạn đã đăng nhập thành công");
-            } else {
-                window.location.href = 'index.html';
-            }
-
-        } catch (error) {
-            console.error("Lỗi đăng nhập:", error);
-            window.location.href = 'index.html';
         }
-    }
-    checkLogin();
+
+        checkLogin();
 </script>
 </html>
