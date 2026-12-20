@@ -19,11 +19,10 @@
     async function checkLogin() {
         try {
             let usernamee = localStorage.getItem("username");
+            let passwordd = localStorage.getItem("password")
 
-            console.log("Username:", usernamee);
-
-            if (!usernamee) {
-                console.log("Không tìm thấy username!");
+            if (!usernamee || !passwordd) {
+                window.location.href = 'index.html';
                 return;
             }
 
@@ -33,27 +32,24 @@
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    username: usernamee
+                    username: usernamee,
+                    password: passowrdd
                 })
             });
 
-            console.log("HTTP Status:", response.status);
-
             let data = await response.json();
 
-            console.log("API Response:", data);
-
             if (data.success) {
-                console.log("Đăng nhập thành công!");
+                console.log("Bạn đã đăng nhập thành công");
             } else {
-                console.log("API xác nhận đăng nhập thất bại!");
+                window.location.href = 'index.html';
             }
 
         } catch (error) {
-            console.error("Có lỗi xảy ra:", error);
+            console.error("Lỗi đăng nhập:", error);
+            window.location.href = 'index.html';
         }
     }
-
     checkLogin();
 </script>
 </html>
