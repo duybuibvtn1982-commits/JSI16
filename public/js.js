@@ -21,6 +21,8 @@ function Register(){
         if (data.success){
             mess.style.color = "green";
             mess.innerHTML = "Đăng ký thành công!";
+            localStorage.setItem(namee);
+            window.location.href = 'Main.html';
         }else{
             mess.style.color = "red";
             mess.innerHTML = "Đăng ký thất bại!";
@@ -48,6 +50,8 @@ function Login(){
         if (data.success){
             mess.style.color = "green";
             mess.innerHTML = "Đăng nhập thành công!";
+            localStorage.setItem(namee);
+            window.location.href = 'Main.html';
         }else{
             mess.style.color = "red";
             mess.innerHTML = "Đăng nhập thất bại!";
