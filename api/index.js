@@ -20,6 +20,7 @@ mongoose.connect(MongoURI)
 const UserSchema = new mongoose.Schema({
     username: String,
     password: String,
+    email: String,
 })
 
 const User = mongoose.model('User', UserSchema);
@@ -44,7 +45,7 @@ app.post('/api/register', async (req, res)=>{
             return res.json({ success: false, message: "Tên tài khoản này đã có người dùng!" });
         }
 
-        await User.create({username, password});
+        await User.create({username, password, email});
         res.json({
             message: "User created successfully",
             success: true,
