@@ -17,24 +17,21 @@
         async function checkLogin() {
             try {
                 let usernamee = localStorage.getItem("username");
-                let passwordd = localStorage.getItem("password");
 
                 console.log("Username:", usernamee);
-                console.log("Password:", passwordd);
 
-                if (!usernamee || !passwordd) {
-                    console.log("Không tìm thấy username hoặc password!");
+                if (!usernamee) {
+                    console.log("Không tìm thấy username!");
                     return;
                 }
 
-                let response = await fetch('/api/login', {
+                let response = await fetch('/api/checkLogin', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        username: usernamee,
-                        password: passwordd
+                        username: usernamee
                     })
                 });
 

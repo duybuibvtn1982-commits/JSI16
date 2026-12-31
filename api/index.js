@@ -29,9 +29,9 @@ app.get('/api/users', async (req, res)=>{
 
 app.post('/api/register', async (req, res)=>{
     try {
-        const {username, password, verPassword} = req.body
+        const {username, password, verPassword, email} = req.body
 
-        if (!username || !password || !verPassword ) {
+        if (!username || !password || !verPassword || !email) {
             return res.json({ success: false, message: "Vui lòng nhập đủ tài khoản và mật khẩu!" });
         }
         
@@ -58,7 +58,7 @@ app.post('/api/login', async (req, res)=>{
     try {
         const {username, password} = req.body
 
-        const user = await User.findOne({ username: username, password: password});
+        const user = await User.findOne({ username: username, password: password });
 
         if (!user) {
             return res.json({ success: false, message: "Sai tên đăng nhập hoặc mật khẩu"})
@@ -71,6 +71,46 @@ app.post('/api/login', async (req, res)=>{
         });
     } catch (error) {
         res.json({ success: false, message: "Lỗi server khi đăng nhập"})
+    }
+})
+
+app.post('/api/checkLogin', async (req, res)=>{
+    try {
+        const {username} = req.body
+
+        const user = await User.findOne({ username: username });
+
+        if (!user) {
+            return res.json({ success: false, message: "Không tìm thấy tài khoản đăng nhập"})
+        }
+
+        res.json({
+            success: true,
+            message: "Đăng nhập thành công",
+            username: user.username
+        });
+    } catch (error) {
+        res.json({ success: false, message: "Lỗi server khi đăng nhập"})
+    }
+})
+
+app.post('/api/forgotPass', async (req, res)=>{
+    try {
+        const {username, email} = req.body
+
+        const user = await User.findOne({ username: username, email: email });
+
+        if (!user) {
+            return res.json({ success: false, message: "Không tìm thấy tài khoản phù hợp"})
+        }
+
+        res.json({
+            success: true,
+            message: "Gửi thành công",
+            username: user.username
+        });
+    } catch (error) {
+        res.json({ success: false, message: "Lỗi server khi tìm tài khoản"})
     }
 })
 

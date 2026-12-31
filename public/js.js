@@ -8,31 +8,26 @@ function Register(){
     const emaill = document.getElementById("email").value;
 
     if (!namee && !passwordd && !verPasswordd && !emaill) {
-        console.log("Phải nhập tất cả các thông tin");
         mess.style.color = "red"
         mess.innerHTML = "Phải nhập tất cả các thông tin";
         return
     }
     if (!namee) {
-        console.log("Không có tên đăng nhập kìa");
         mess.style.color = "red"
         mess.innerHTML = "Không có tên đăng nhập kìa";
         return
     }
     if (!emaill) {
-        console.log("Không có email đăng nhập kìa");
         mess.style.color = "red"
         mess.innerHTML = "Không có email đăng nhập kìa";
         return
     }
     if (!passwordd) {
-        console.log("Không có mật khẩu đăng nhập kìa");
         mess.style.color = "red"
         mess.innerHTML = "Không có mật khẩu đăng nhập kìa";
         return
     }
     if (!verPasswordd) {
-        console.log("Không có xác thực mật khẩu đăng nhập kìa");
         mess.style.color = "red"
         mess.innerHTML = "Không có xác thực mật khẩu đăng nhập kìa";
         return
@@ -86,6 +81,22 @@ function Login(){
     const passwordd = document.getElementById("password").value;
     const mess = document.getElementById("message");
 
+    if (!namee && !passwordd) {
+        mess.style.color = "red"
+        mess.innerHTML = "Phải nhập tất cả các thông tin";
+        return
+    }
+    if (!namee) {
+        mess.style.color = "red"
+        mess.innerHTML = "Không có tên đăng nhập kìa";
+        return
+    }
+    if (!passwordd) {
+        mess.style.color = "red"
+        mess.innerHTML = "Không có mật khẩu đăng nhập kìa";
+        return
+    }
+
     mess.style.color = "black";
     mess.innerHTML = "Đang đăng nhập...";
 
@@ -116,15 +127,49 @@ function ForgotPass(){
     const emaill = document.getElementById("email").value;
     const mess = document.getElementById("message");
 
+    if (!namee && !emaill) {
+        mess.style.color = "red"
+        mess.innerHTML = "Phải nhập tất cả các thông tin";
+        return
+    }
+    if (!namee) {
+        mess.style.color = "red"
+        mess.innerHTML = "Không có tên đăng nhập kìa";
+        return
+    }
+    if (!emaill) {
+        mess.style.color = "red"
+        mess.innerHTML = "Không có email đăng nhập kìa";
+        return
+    }
+
+    let parts = emaill.split("@");
+
+    if (parts[0].length <= 0) {
+        console.log("Không có tên email đăng nhập kìa");
+        mess.style.color = "red"
+        mess.innerHTML = "Không có tên email đăng nhập kìa";
+        return;
+    }
+
+    if (emaill.endsWith("@gmail.com")) {
+        console.log("Email hợp lệ");
+    } else {
+        console.log("Email bất hợp lệ");
+        mess.style.color = "red"
+        mess.innerHTML = "Email sai đuôi rồi";
+        return
+    }
+
     mess.style.color = "black";
     mess.innerHTML = "Đang truy tìm tài khoản...";
 
-    fetch('/api/login', {
+    fetch('/api/forgotPass', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ username:namee, password:emaill })
+        body: JSON.stringify({ username:namee, email:emaill })
     })
     .then(response => response.json())
     .then(data => {
@@ -133,7 +178,7 @@ function ForgotPass(){
             mess.innerHTML = "Đã tìm thấy tài khoản! Đang gửi...";
         }else{
             mess.style.color = "red";
-            mess.innerHTML = "Không tìm thấy tài khoản!";
+            mess.innerHTML = "Không tìm thấy tài khoản! Không thể gửi";
         }
     })
 }
