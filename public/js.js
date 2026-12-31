@@ -111,6 +111,33 @@ function Login(){
     })
 }
 
+function ForgotPass(){
+    const namee = document.getElementById("name").value;
+    const emaill = document.getElementById("email").value;
+    const mess = document.getElementById("message");
+
+    mess.style.color = "black";
+    mess.innerHTML = "Đang truy tìm tài khoản...";
+
+    fetch('/api/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ username:namee, password:emaill })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success){
+            mess.style.color = "green";
+            mess.innerHTML = "Đã tìm thấy tài khoản! Đang gửi...";
+        }else{
+            mess.style.color = "red";
+            mess.innerHTML = "Không tìm thấy tài khoản!";
+        }
+    })
+}
+
 function changePassType() {
     const input = document.getElementById("password");
     let btn = document.getElementById("changer");
