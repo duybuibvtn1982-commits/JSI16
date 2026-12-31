@@ -96,23 +96,30 @@ app.post('/api/checkLogin', async (req, res)=>{
 
 app.post('/api/forgotPass', async (req, res)=>{
     try {
-        const {username, email} = req.body
+        const {username, email} = req.body;
+
+        console.log("API nhận được:");
+        console.log("Username:", username);
+        console.log("Email:", email);
 
         const user = await User.findOne({ username: username, email: email });
 
+        console.log("Kết quả tìm kiếm:", user);
+
         if (!user) {
-            return res.json({ success: false, message: "Không tìm thấy tài khoản phù hợp"})
+            return res.json({ success: false, message: "Không tìm thấy tài khoản phù hợp" });
         }
 
-        res.json({
+        return res.json({
             success: true,
-            message: "Gửi thành công",
-            username: user.username
+            message: "Gửi thành công"
         });
+
     } catch (error) {
-        res.json({ success: false, message: "Lỗi server khi tìm tài khoản"})
+        console.error(error);
+        return res.json({ success: false,message: "Lỗi server"});
     }
-})
+});
 
 if (!process.env.VERCEL){
     app.listen(3000,() => {

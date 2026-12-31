@@ -166,6 +166,9 @@ function ForgotPass(){
     mess.style.color = "black";
     mess.innerHTML = "Đang truy tìm tài khoản...";
 
+    console.log("Username:", namee);
+    console.log("Email:", emaill);
+
     fetch('/api/forgotPass', {
         method: 'POST',
         headers: {
