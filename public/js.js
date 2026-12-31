@@ -70,6 +70,7 @@ function Register(){
             localStorage.setItem("password", passwordd);
             window.location.href = 'Main.html';
         }else{
+            console.error("Lỗi:", error);
             mess.style.color = "red";
             mess.innerHTML = "Đăng ký thất bại!";
         }
@@ -116,6 +117,7 @@ function Login(){
             localStorage.setItem("password", passwordd);
             window.location.href = 'Main.html';
         }else{
+            console.error("Lỗi:", error);
             mess.style.color = "red";
             mess.innerHTML = "Đăng nhập thất bại!";
         }
