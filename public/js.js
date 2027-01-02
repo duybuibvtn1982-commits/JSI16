@@ -117,6 +117,7 @@ function Login(){
             localStorage.setItem("password", passwordd);
             window.location.href = 'Main.html';
         }else{
+            console.log("Trùng tài khoản hoặc có trục trặc rồi!")
             mess.style.color = "red";
             mess.innerHTML = "Đăng nhập thất bại!";
         }
